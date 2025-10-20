@@ -1,0 +1,8 @@
+окт. 20, 2025 10:25:21 PM repository.GenericRepository add
+INFO: Додано: 5 Іван Коваль - DEFENDER
+окт. 20, 2025 10:25:21 PM repository.GenericRepository add
+INFO: Додано: 9 Олег Мельник - FORWARD
+окт. 20, 2025 10:25:21 PM repository.GenericRepository add
+INFO: Додано: 1 Петро Сидоренко - GOALKEEPER
+окт. 20, 2025 10:25:21 PM Main main
+INFO: Програма виконана успішно!
