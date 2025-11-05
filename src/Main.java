@@ -1,50 +1,48 @@
 import model.*;
-import repository.*;
+import repository.TeamRepository;
+import repository.PlayerRepository;
 
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.logging.FileHandler;
-import java.util.logging.Logger;
-import java.util.logging.SimpleFormatter;
 
 public class Main {
-    private static final Logger logger = Logger.getLogger(Main.class.getName());
+    public static void main(String[] args) {
+        PlayerRepository playerRepo = new PlayerRepository();
+        TeamRepository teamRepo = new TeamRepository();
 
-    public static void main(String[] args) throws Exception {
-        setupLogger();
+        Player p1 = new Player("John", "Smith", PlayerPosition.FORWARD, 10);
+        Player p2 = new Player("Mike", "Dean", PlayerPosition.DEFENDER, 5);
+        Player p3 = new Player("Alex", "Fox", PlayerPosition.FORWARD, 7);
+        Player p4 = new Player("David", "Miller", PlayerPosition.MIDFIELDER, 8);
 
-        Player p1 = new Player("Іван", "Коваль", PlayerPosition.DEFENDER, 5);
-        Player p2 = new Player("Олег", "Мельник", PlayerPosition.FORWARD, 9);
-        Player p3 = new Player("Петро", "Сидоренко", PlayerPosition.GOALKEEPER, 1);
+        playerRepo.add(p1);
+        playerRepo.add(p2);
+        playerRepo.add(p3);
+        playerRepo.add(p4);
 
-        Team team = new Team("Чернівці FC", "Football", List.of(p1, p2, p3));
-        Coach coach = new Coach("Сергій", "Іванчук", CoachRole.HEAD_COACH);
+        Team t1 = new Team("Eagles", "Football", List.of(p1, p2, p3, p4));
+        Team t2 = new Team("Wolves", "Basketball", List.of(p1, p4));
 
-        System.out.println("🏆 Команда: " + team);
-        System.out.println("👨‍🏫 Тренер: " + coach);
-        System.out.println("Гравці:");
-        team.players().forEach(System.out::println);
+        teamRepo.add(t1);
+        teamRepo.add(t2);
 
-        Match match = new Match(team, new Team("Львів United", "Football", List.of()),
-                LocalDateTime.now(), "2:1");
-        System.out.println("\n⚽ Матч: " + match);
+        System.out.println("=== Гравці на позиції FORWARD ===");
+        playerRepo.findByPosition(PlayerPosition.FORWARD).forEach(System.out::println);
 
-        TrainingSession session = new TrainingSession(LocalDateTime.now().plusDays(1), 90, team);
-        System.out.println("\n💪 " + session);
+        System.out.println("\n=== Гравці з номерами від 5 до 8 ===");
+        playerRepo.findByNumberRange(5, 8).forEach(System.out::println);
 
-        PlayerRepository repo = new PlayerRepository();
-        repo.add(p1); repo.add(p2); repo.add(p3);
+        System.out.println("\n=== Команди виду спорту Football ===");
+        teamRepo.findBySport("Football").forEach(System.out::println);
 
-        System.out.println("\nСортування за номером:");
-        repo.sortByNumber();
-        repo.getAll().forEach(System.out::println);
+        long start1 = System.nanoTime();
+        playerRepo.getAll().stream().forEach(Player::getNumber);
+        long end1 = System.nanoTime();
 
-        logger.info("Програма виконана успішно!");
-    }
+        long start2 = System.nanoTime();
+        playerRepo.getAll().parallelStream().forEach(Player::getNumber);
+        long end2 = System.nanoTime();
 
-    private static void setupLogger() throws Exception {
-        FileHandler fh = new FileHandler("log.txt", true);
-        fh.setFormatter(new SimpleFormatter());
-        Logger.getLogger("").addHandler(fh);
+        System.out.println("\nStream: " + (end1 - start1) + " ns");
+        System.out.println("ParallelStream: " + (end2 - start2) + " ns");
     }
 }

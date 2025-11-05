@@ -1,14 +1,25 @@
 package repository;
 
 import model.Team;
-import java.util.Comparator;
+
+import java.util.List;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
 
 public class TeamRepository extends GenericRepository<Team> {
-    public void sortByPlayerCount() {
-        getAll().sort(Comparator.comparingInt(t -> t.players().size()));
+    private static final Logger logger = Logger.getLogger(TeamRepository.class.getName());
+
+    public List<Team> findByName(String name) {
+        logger.info("Пошук команди за назвою: " + name);
+        return items.stream()
+                .filter(t -> t.name().equalsIgnoreCase(name))
+                .collect(Collectors.toList());
     }
 
-    public void sortByNameDesc() {
-        getAll().sort(Comparator.comparing(Team::name).reversed());
+    public List<Team> findBySport(String sport) {
+        logger.info("Пошук команд за видом спорту: " + sport);
+        return items.stream()
+                .filter(t -> t.sport().equalsIgnoreCase(sport))
+                .collect(Collectors.toList());
     }
 }

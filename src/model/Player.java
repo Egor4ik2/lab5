@@ -1,6 +1,6 @@
 package model;
 
-public class Player implements Comparable<Player> {
+public class Player {
     private String firstName;
     private String lastName;
     private PlayerPosition position;
@@ -13,18 +13,20 @@ public class Player implements Comparable<Player> {
         this.number = number;
     }
 
-    public String getFirstName() { return firstName; }
-    public String getLastName() { return lastName; }
-    public PlayerPosition getPosition() { return position; }
-    public int getNumber() { return number; }
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
 
-    @Override
-    public int compareTo(Player other) {
-        return this.lastName.compareToIgnoreCase(other.lastName);
+    public PlayerPosition getPosition() {
+        return position;
+    }
+
+    public int getNumber() {
+        return number;
     }
 
     @Override
     public String toString() {
-        return number + " " + firstName + " " + lastName + " - " + position;
+        return getFullName() + " (" + position + ", #" + number + ")";
     }
 }
